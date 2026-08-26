@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LifeLink - Blood & Medicine Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-droplet"></i>
+        </div>
+
+        <div>
+            <h2>LifeLink</h2>
+            <span>Care Connect</span>
+        </div>
+
+    </div>
+
+
+    <div class="menu">
+
+        <button class="menu-item active"
+                onclick="showPage('dashboard')">
+
+            <i class="fa-solid fa-chart-pie"></i>
+            Dashboard
+
+        </button>
+
+
+        <button class="menu-item"
+                onclick="showPage('donor')">
+
+            <i class="fa-solid fa-hand-holding-heart"></i>
+            Donor Registration
+
+        </button>
+
+
+        <button class="menu-item"
+                onclick="showPage('patient')">
+
+            <i class="fa-solid fa-hospital-user"></i>
+            Patient Registration
+
+        </button>
+
+
+        <button class="menu-item"
+                onclick="showPage('medicine')">
+
+            <i class="fa-solid fa-pills"></i>
+            Medicine
+
+        </button>
+
+    </div>
+
+
+    <div class="sidebar-bottom">
+
+        <div class="help-box">
+
+            <i class="fa-solid fa-headset"></i>
+
+            <div>
+                <strong>Need Help?</strong>
+                <small>Emergency support</small>
+            </div>
+
+        </div>
+
+
+        <div class="profile">
+
+            <div class="profile-img">A</div>
+
+            <div>
+                <strong>Admin</strong>
+                <small>LifeLink Manager</small>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+<header>
+
+    <div>
+
+        <p class="welcome">
+            Good afternoon 👋
+        </p>
+
+        <h1>
+            Healthcare Dashboard
+        </h1>
+
+    </div>
+
+
+    <div class="header-right">
+
+        <div class="search">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search patients...">
+
+        </div>
+
+
+        <button class="notification">
+
+            <i class="fa-regular fa-bell"></i>
+
+            <span></span>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- ================= DASHBOARD ================= -->
+
+<section id="dashboard"
+         class="page active-page">
+
+
+<!-- HERO -->
+
+<div class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-label">
+
+            <i class="fa-solid fa-heart-pulse"></i>
+
+            SAVE LIVES • ONE DONATION AT A TIME
+
+        </span>
+
+
+        <h2>
+
+            Every drop can make
+            <span>a difference.</span>
+
+        </h2>
+
+
+        <p>
+
+            Manage blood donors, patients, emergency requests
+            and medicine availability from one place.
+
+        </p>
+
+
+        <button class="hero-btn"
+                onclick="showPage('donor')">
+
+            Register a Donor
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+    </div>
+
+
+    <div class="hero-art">
+
+        <div class="blood-drop">
+
+            <i class="fa-solid fa-droplet"></i>
+
+        </div>
+
+
+        <div class="floating-card card-one">
+
+            <i class="fa-solid fa-heart"></i>
+
+            <div>
+
+                <strong>24/7</strong>
+                <small>Emergency Care</small>
+
+            </div>
+
+        </div>
+
+
+        <div class="floating-card card-two">
+
+            <i class="fa-solid fa-users"></i>
+
+            <div>
+
+                <strong id="heroDonorCount">
+                    1,284
+                </strong>
+
+                <small>
+                    Registered Donors
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= STATISTICS ================= -->
+
+<div class="stats">
+
+
+<div class="stat-card red">
+
+    <div class="stat-icon">
+
+        <i class="fa-solid fa-droplet"></i>
+
+    </div>
+
+    <div>
+
+        <span>Blood Requests</span>
+
+        <h3 id="bloodRequestCount">
+            0
+        </h3>
+
+        <small>
+            Active requests
+        </small>
+
+    </div>
+
+</div>
+
+
+<div class="stat-card blue">
+
+    <div class="stat-icon">
+
+        <i class="fa-solid fa-users"></i>
+
+    </div>
+
+    <div>
+
+        <span>Active Donors</span>
+
+        <h3 id="donorCount">
+            0
+        </h3>
+
+        <small>
+            Registered donors
+        </small>
+
+    </div>
+
+</div>
+
+
+<div class="stat-card green">
+
+    <div class="stat-icon">
+
+        <i class="fa-solid fa-hand-holding-medical"></i>
+
+    </div>
+
+    <div>
+
+        <span>Patients Helped</span>
+
+        <h3 id="patientCount">
+            0
+        </h3>
+
+        <small>
+            Registered patients
+        </small>
+
+    </div>
+
+</div>
+
+
+<div class="stat-card purple">
+
+    <div class="stat-icon">
+
+        <i class="fa-solid fa-pills"></i>
+
+    </div>
+
+    <div>
+
+        <span>Medicines</span>
+
+        <h3 id="medicineCount">
+            0
+        </h3>
+
+        <small>
+            Active reminders
+        </small>
+
+    </div>
+
+</div>
+
+</div>
+
+
+<!-- ================= PATIENT REQUESTS ================= -->
+
+<div class="section-header">
+
+    <div>
+
+        <h2>
+            Urgent Blood Requests
+        </h2>
+
+        <p>
+            Patients currently waiting for blood
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="patient-table">
+
+    <div class="table-head">
+
+        <span>Patient</span>
+        <span>Blood Group</span>
+        <span>Hospital</span>
+        <span>Units</span>
+        <span>Urgency</span>
+        <span>Action</span>
+
+    </div>
+
+
+    <div id="patientTableBody">
+
+        <!-- PATIENTS WILL BE ADDED HERE -->
+
+    </div>
+
+</div>
+
+
+<!-- ================= DONOR SECTION ================= -->
+
+<div class="section-header">
+
+    <div>
+
+        <h2>
+            Registered Donors
+        </h2>
+
+        <p>
+            Blood donors registered in LifeLink
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="patient-table">
+
+    <div class="table-head">
+
+        <span>Donor</span>
+        <span>Blood Group</span>
+        <span>Phone</span>
+        <span>Age</span>
+        <span>Gender</span>
+        <span>Action</span>
+
+    </div>
+
+
+    <div id="donorTableBody">
+
+        <!-- DONORS WILL BE ADDED HERE -->
+
+    </div>
+
+</div>
+
+
+</section>
+
+
+<!-- ================= DONOR PAGE ================= -->
+
+<section id="donor"
+         class="page">
+
+
+<button class="back-btn"
+        onclick="showPage('dashboard')">
+
+    <i class="fa-solid fa-arrow-left"></i>
+
+    Back to Dashboard
+
+</button>
+
+
+<div class="page-title">
+
+    <div>
+
+        <span class="small-title">
+            DONOR MANAGEMENT
+        </span>
+
+        <h2>
+            Donor Registration
+        </h2>
+
+        <p>
+            Register a new blood donor and keep their information
+            ready for future emergency requirements.
+        </p>
+
+    </div>
+
+
+    <div class="page-icon donor-icon">
+
+        <i class="fa-solid fa-hand-holding-heart"></i>
+
+    </div>
+
+</div>
+
+
+<div class="form-container">
+
+
+<div class="form-header">
+
+    <h3>
+        Personal Information
+    </h3>
+
+    <p>
+        Enter the donor's basic information
+    </p>
+
+</div>
+
+
+<form id="donorForm">
+
+
+<div class="form-grid">
+
+
+<div class="input-group">
+
+<label>Full Name</label>
+
+<div class="input-box">
+
+<i class="fa-regular fa-user"></i>
+
+<input
+    type="text"
+    id="donorName"
+    placeholder="Enter full name"
+    required>
+
+</div>
+
+</div>
+
+
+<div class="input-group">
+
+<label>Age</label>
+
+<div class="input-box">
+
+<i class="fa-solid fa-calendar"></i>
+
+<input
+    type="number"
+    id="donorAge"
+    min="18"
+    placeholder="Enter age"
+    required>
+
+</div>
+
+</div>
+
+
+<div class="input-group">
+
+<label>Gender</label>
+
+<div class="input-box">
+
+<i class="fa-solid fa-venus-mars"></i>
+
+<select id="donorGender" required>
+
+<option value="">
+Select gender
+</option>
+
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+<div class="input-group">
+
+<label>Blood Group</label>
+
+<div class="input-box">
+
+<i class="fa-solid fa-droplet"></i>
+
+<select id="donorBloodGroup" required>
+
+<option value="">
+Select blood group
+</option>
+
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>B-</option>
+<option>O+</option>
+<option>O-</option>
+<option>AB+</option>
+<option>AB-</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+<div class="input-group">
+
+<label>Phone Number</label>
+
+<div class="input-box">
+
+<i class="fa-solid fa-phone"></i>
+
+<input
+    type="tel"
+    id="donorPhone"
+    placeholder="+91 XXXXX XXXXX"
+    required>
+
+</div>
+
+</div>
+
+
+<div class="input-group">
+
+<label>Email Address</label>
+
+<div class="input-box">
+
+<i class="fa-regular fa-envelope"></i>
+
+<input
+    type="email"
+    id="donorEmail"
+    placeholder="example@email.com"
+    required>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<div class="form-divider"></div>
+
+
+<div class="form-header">
+
+<h3>
+Donation Information
+</h3>
+
+<p>
+Information about previous donations
+</p>
+
+</div>
+
+
+<div class="form-grid">
+
+
+<div class="input-group">
+
+<label>Last Donation Date</label>
+
+<div class="input-box">
+
+<i class="fa-regular fa-calendar"></i>
+
+<input
+    type="date"
+    id="donorLastDonation">
+
+</div>
+
+</div>
+
+
+<div class="input-group">
+
+<label>Number of Previous Donations</label>
+
+<div class="input-box">
+
+<i class="fa-solid fa-heart"></i>
+
+<input
+    type="number"
+    id="donorPreviousDonations"
+    min="0"
+    placeholder="Example: 3">
+
+</div>
+
+</div>
+
+
+<div class="input-group full">
+
+<label>Address</label>
+
+<div class="input-box textarea">
+
+<i class="fa-solid fa-location-dot"></i>
+
+<textarea
+    id="donorAddress"
+    placeholder="Enter complete address"></textarea>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<div class="form-actions">
+
+<button
+    type="reset"
+    class="cancel-btn">
+
+    Clear
+
+</button>
+
+
+<button
+    type="submit"
+    class="submit-btn">
+
+    <i class="fa-solid fa-user-plus"></i>
+
+    Register Donor
+
+</button>
+
+</div>
+
+
+</form>
+
+</div>
+
+</section>
+
+
+<!-- ================= PATIENT PAGE ================= -->
+
+<section id="patient"
+         class="page">
+
+
+<button class="back-btn"
+        onclick="showPage('dashboard')">
+
+    <i class="fa-solid fa-arrow-left"></i>
+
+    Back to Dashboard
+
+</button>
+
+
+<div class="page-title">
+
+<div>
+
+<span class="small-title">
+BLOOD REQUEST MANAGEMENT
+</span>
+
+<h2>
+Patient Registration
+</h2>
+
+<p>
+Register patients who require blood and provide
+caretaker information for emergency communication.
+</p>
+
+</div>
+
+
+<div class="page-icon patient-icon">
+
+<i class="fa-solid fa-hospital-user"></i>
+
+</div>
+
+</div>
+
+
+<div class="form-container">
+
+
+<div class="form-header">
+
+<h3>
+Patient Details
+</h3>
+
+<p>
+Enter the details of the person requiring blood
+</p>
+
+</div>
+
+
+<form id="patientForm">
+
+
+<div class="form-grid">
+
+
+<div class="input-group">
+
+<label>Patient Name</label>
+
+<div class="input-box">
+
+<i class="fa-regular fa-user"></i>
+
+<input
+    type="text"
+    id="patientName"
+    placeholder="Enter patient name"
+    required>
+
+</div>
+
+</div>
+
+
+<div class="input-group">
+
+<label>Age</label>
+
+<div class="input-box">
+
+<i class="fa-solid fa-calendar"></i>
+
+<input
+    type="number"
+    id="patientAge"
+    min="1"
+    placeholder="Enter age"
+    required>
+
+</div>
+
+</div>
+
+
+<div class="input-group">
+
+<label>Blood Group Required</label>
+
+<div class="input-box">
+
+<i class="fa-solid fa-droplet"></i>
+
+<select
+    id="patientBloodGroup"
+    required>
+
+<option value="">
+Select blood group
+</option>
+
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>B-</option>
+<option>O+</option>
+<option>O-</option>
+<option>AB+</option>
+<option>AB-</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+<div class="input-group">
+
+<label>Units Required</label>
+
+<div class="input-box">
+
+<i class="fa-solid fa-flask"></i>
+
+<input
+    type="number"
+    id="patientUnits"
+    min="1"
+    placeholder="Number of units"
+    required>
+
+</div>
+
+</div>
+
+
+<div class="input-group">
+
+<label>Hospital Name</label>
+
+<div class="input-box">
+
+<i class="fa-solid fa-hospital"></i>
+
+<input
+    type="text"
+    id="patientHospital"
+    placeholder="Enter hospital name"
+    required>
+
+</div>
+
+</div>
+
+
+<div class="input-group">
+
+<label>Required Date</label>
+
+<div class="input-box">
+
+<i class="fa-regular fa-calendar"></i>
+
+<input
+    type="date"
+    id="patientRequiredDate"
+    required>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<div class="form-divider"></div>
+
+
+<div class="form-header">
+
+<h3>
+Caretaker Information
+</h3>
+
+<p>
+Person responsible for contacting the hospital
+and blood donors.
+</p>
+
+</div>
+
+
+<div class="form-grid">
+
+
+<div class="input-group">
+
+<label>Caretaker Name</label>
+
+<div class="input-box">
+
+<i class="fa-regular fa-user"></i>
+
+<input
+    type="text"
+    id="caretakerName"
+    placeholder="Enter caretaker name"
+    required>
+
+</div>
+
+</div>
+
+
+<div class="input-group">
+
+<label>Relationship</label>
+
+<div class="input-box">
+
+<i class="fa-solid fa-people-arrows"></i>
+
+<select
+    id="caretakerRelationship"
+    required>
+
+<option value="">
+Select relationship
+</option>
+
+<option>Father</option>
+<option>Mother</option>
+<option>Brother</option>
+<option>Sister</option>
+<option>Spouse</option>
+<option>Friend</option>
+<option>Other</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+<div class="input-group">
+
+<label>Caretaker Phone</label>
+
+<div class="input-box">
+
+<i class="fa-solid fa-phone"></i>
+
+<input
+    type="tel"
+    id="caretakerPhone"
+    placeholder="+91 XXXXX XXXXX"
+    required>
+
+</div>
+
+</div>
+
+
+<div class="input-group">
+
+<label>Emergency Contact</label>
+
+<div class="input-box">
+
+<i class="fa-solid fa-phone-volume"></i>
+
+<input
+    type="tel"
+    id="emergencyContact"
+    placeholder="Emergency number">
+
+</div>
+
+</div>
+
+
+<div class="input-group full">
+
+<label>Additional Information</label>
+
+<div class="input-box textarea">
+
+<i class="fa-solid fa-notes-medical"></i>
+
+<textarea
+    id="patientAdditionalInfo"
+    placeholder="Enter any additional medical or emergency information"></textarea>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<div class="form-actions">
+
+<button
+    type="reset"
+    class="cancel-btn">
+
+    Clear
+
+</button>
+
+
+<button
+    type="submit"
+    class="submit-btn">
+
+    <i class="fa-solid fa-file-circle-plus"></i>
+
+    Register Patient
+
+</button>
+
+</div>
+
+
+</form>
+
+</div>
+
+</section>
+
+
+<!-- ================= MEDICINE PAGE ================= -->
+
+<section id="medicine"
+         class="page">
+
+
+<button class="back-btn"
+        onclick="showPage('dashboard')">
+
+    <i class="fa-solid fa-arrow-left"></i>
+
+    Back to Dashboard
+
+</button>
+
+
+<div class="page-title">
+
+<div>
+
+<span class="small-title">
+MEDICATION REMINDER
+</span>
+
+<h2>
+Medicine Reminder
+</h2>
+
+<p>
+Add your medicines and get reminded when it is time
+to take them.
+</p>
+
+</div>
+
+
+<div class="page-icon medicine-icon">
+
+<i class="fa-solid fa-clock"></i>
+
+</div>
+
+</div>
+
+
+<div class="form-container">
+
+
+<div class="form-header">
+
+<h3>
+
+<i class="fa-solid fa-pills"></i>
+
+Add Medicine
+
+</h3>
+
+<p>
+Enter the medicine details and schedule.
+</p>
+
+</div>
+
+
+<div class="form-grid">
+
+
+<div class="input-group">
+
+<label>
+Medicine Name
+</label>
+
+<div class="input-box">
+
+<i class="fa-solid fa-pills"></i>
+
+<input
+    type="text"
+    id="medicineName"
+    placeholder="Example: Paracetamol">
+
+</div>
+
+</div>
+
+
+<div class="input-group">
+
+<label>
+Dosage
+</label>
+
+<div class="input-box">
+
+<i class="fa-solid fa-prescription-bottle"></i>
+
+<input
+    type="text"
+    id="dosage"
+    placeholder="Example: 500 mg">
+
+</div>
+
+</div>
+
+
+<div class="input-group">
+
+<label>
+Time to Take
+</label>
+
+<div class="input-box">
+
+<i class="fa-regular fa-clock"></i>
+
+<input
+    type="time"
+    id="medicineTime">
+
+</div>
+
+</div>
+
+
+<div class="input-group">
+
+<label>
+Frequency
+</label>
+
+<div class="input-box">
+
+<i class="fa-solid fa-repeat"></i>
+
+<select id="frequency">
+
+<option value="">
+Select frequency
+</option>
+
+<option>Once a day</option>
+<option>Twice a day</option>
+<option>Three times a day</option>
+<option>Four times a day</option>
+<option>As prescribed</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+<div class="input-group">
+
+<label>
+Start Date
+</label>
+
+<div class="input-box">
+
+<i class="fa-regular fa-calendar"></i>
+
+<input
+    type="date"
+    id="startDate">
+
+</div>
+
+</div>
+
+
+<div class="input-group">
+
+<label>
+End Date
+</label>
+
+<div class="input-box">
+
+<i class="fa-regular fa-calendar-check"></i>
+
+<input
+    type="date"
+    id="endDate">
+
+</div>
+
+</div>
+
+
+<div class="input-group full">
+
+<label>
+Instructions
+</label>
+
+<div class="input-box textarea">
+
+<i class="fa-solid fa-note-sticky"></i>
+
+<textarea
+    id="medicineInstructions"
+    placeholder="Example: Take after food"></textarea>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<div class="form-actions">
+
+<button
+    type="button"
+    class="cancel-btn"
+    onclick="clearMedicineForm()">
+
+    Clear
+
+</button>
+
+
+<button
+    type="button"
+    class="submit-btn"
+    onclick="addMedicine()">
+
+    <i class="fa-solid fa-plus"></i>
+
+    Add Reminder
+
+</button>
+
+</div>
+
+</div>
+
+
+<div class="section-header medicine-heading">
+
+<div>
+
+<h2>
+Today's Medicines
+</h2>
+
+<p>
+Your scheduled medication reminders
+</p>
+
+</div>
+
+
+<div class="today-badge">
+
+<i class="fa-regular fa-calendar"></i>
+
+Today
+
+</div>
+
+</div>
+
+
+<div id="medicineList"
+     class="medicine-list">
+
+</div>
+
+
+</section>
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
