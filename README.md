@@ -169,15 +169,17 @@ Add screenshots of your project here to help visitors understand the interface.
 <img width="1911" height="958" alt="Screenshot 2026-11-29 191543" src="https://github.com/user-attachments/assets/222d9646-b17f-4b60-8311-32330e40e7fc" />
 ### Donor Registration
 
-\<!-- Add donor registration screenshot here -->
+<img width="1902" height="953" alt="Screenshot 2026-11-29 204104" src="https://github.com/user-attachments/assets/bde37027-ba96-424e-932b-3ba3df8171c9" />
+
 
 ### Patient Registration
 
-\<!-- Add patient registration screenshot here -->
+<img width="1910" height="950" alt="Screenshot 2026-11-29 204150" src="https://github.com/user-attachments/assets/847bac4b-8f3c-48ce-991a-3d1b96909ef9" />
+
 
 ### Medicine Reminder
 
-\<!-- Add medicine reminder screenshot here -->
+<img width="1906" height="949" alt="Screenshot 2026-11-29 204220" src="https://github.com/user-attachments/assets/2b299db1-4baa-484e-8c48-295bf1db6fbc" />
 
 ---
 
