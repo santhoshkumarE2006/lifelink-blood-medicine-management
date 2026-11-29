@@ -1,3 +1,4 @@
+
 # 🩸 LifeLink – Blood & Medicine Management System
 
 **Care Connect | Connecting Donors, Patients & Healthcare Reminders**
@@ -165,7 +166,7 @@ Add screenshots of your project here to help visitors understand the interface.
 
 ### Dashboard
 
-<https://github.com/santhoshkumarE2006/lifelink-blood-medicine-management/blob/main/images/Screenshot%202026-11-29%20191543.png>
+<img width="1911" height="958" alt="Screenshot 2026-11-29 191543" src="https://github.com/user-attachments/assets/222d9646-b17f-4b60-8311-32330e40e7fc" />
 ### Donor Registration
 
 \<!-- Add donor registration screenshot here -->
